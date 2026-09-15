@@ -40,7 +40,7 @@ export default function Login() {
     <div className="centered-screen">
       <ThemeToggle className="login-theme-toggle" iconOnly />
       <form className="login-card" onSubmit={handleSubmit}>
-        <div className="login-mark" aria-hidden="true">CQ</div>
+        <img src="/logo-cq.svg" alt="" className="login-mark" />
         <h1>CQ Dashboard</h1>
         <p className="login-subtitle">Sign in to view submissions and leads</p>
 
@@ -50,7 +50,7 @@ export default function Login() {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="+91 90379 78818"
+          placeholder="+91 98765 43210"
           required
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
