@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import ContactSubmissions from './pages/ContactSubmissions'
 import VoiceLeads from './pages/VoiceLeads'
+import DemoRequests from './pages/DemoRequests'
 import VoiceRateLimits from './pages/VoiceRateLimits'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         >
           <Route index element={<ContactSubmissions />} />
           <Route path="voice-leads" element={<VoiceLeads />} />
+          <Route path="demo-requests" element={<DemoRequests />} />
           <Route path="voice-rate-limits" element={<VoiceRateLimits />} />
         </Route>
       </Routes>
