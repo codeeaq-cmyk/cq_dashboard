@@ -3,12 +3,13 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { pseudoEmailToPhoneDisplay } from '../utils/phone'
 import ThemeToggle from './ThemeToggle'
-import { IconActivity, IconLogOut, IconMail, IconMenu, IconMic, IconPresentation, IconX } from './icons'
+import { IconActivity, IconGraduationCap, IconLogOut, IconMail, IconMenu, IconMic, IconPresentation, IconX } from './icons'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Contact Submissions', end: true, Icon: IconMail },
   { to: '/voice-leads', label: 'Voice Leads', Icon: IconMic },
   { to: '/demo-requests', label: 'Demo Requests', Icon: IconPresentation },
+  { to: '/tutor-contacts', label: 'Tutor Contacts', Icon: IconGraduationCap },
   { to: '/voice-rate-limits', label: 'Voice Rate Limits', Icon: IconActivity },
 ]
 

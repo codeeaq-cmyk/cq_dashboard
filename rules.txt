@@ -117,6 +117,43 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // "Your free time is over" form in the Ceeq AI tutor
+    // (ceeq-tutor.vercel.app): a student who has used their free minutes
+    // asks to be contacted. `message` may be empty; `studentClass` is their
+    // board and class; `studentId` is their tutor account (another Firebase
+    // project), so they can be given more time there. Same posture as
+    // demoRequests: anyone can create; only signed-in CQ Dashboard users can
+    // read; no client can update or delete.
+    match /tutorContacts/{contactId} {
+      allow create: if request.resource.data.keys().hasOnly(
+                        ['name', 'email', 'phone', 'message', 'studentClass', 'studentId', 'createdAt']
+                      )
+                    && request.resource.data.keys().hasAll(
+                        ['name', 'email', 'phone', 'message', 'studentClass', 'studentId', 'createdAt']
+                      )
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() < 200
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 0
+                    && request.resource.data.email.size() < 200
+                    && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+[.][^\\s@]+$')
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() > 0
+                    && request.resource.data.phone.size() < 50
+                    && request.resource.data.phone.matches('^[0-9+()\\-. ]{7,50}$')
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() < 2000
+                    && request.resource.data.studentClass is string
+                    && request.resource.data.studentClass.size() < 200
+                    && request.resource.data.studentId is string
+                    && request.resource.data.studentId.size() < 200
+                    && request.resource.data.createdAt == request.time;
+
+      allow read: if isDashboardUser();
+      allow update, delete: if false;
+    }
+
     // Rate-limit bookkeeping for the voice assistant. Written only by
     // server-side code (Cloud Functions / Admin SDK) — the client never
     // writes here. Readable only by signed-in CQ Dashboard users.

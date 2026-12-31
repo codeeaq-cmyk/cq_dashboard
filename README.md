@@ -1,8 +1,9 @@
 # CQ Dashboard
 
 A read-only admin dashboard for viewing data in a Firebase/Firestore backend.
-Shows four collections — `contactSubmissions`, `voiceLeads`, `demoRequests`
-(the Ceeq products site's "Request a live demo" form) and `voiceRateLimits` —
+Shows five collections — `contactSubmissions`, `voiceLeads`, `demoRequests`
+(the Ceeq products site's "Request a live demo" form), `tutorContacts` (the
+Ceeq AI tutor's "your free time is over" form) and `voiceRateLimits` —
 behind a phone number + password login, with search,
 sortable columns, and a detail view for each document. Once signed in, you
 stay signed in across browser restarts — no repeated logins.
@@ -70,7 +71,7 @@ You're using an existing Firebase project, so you just need to:
    Repeat for each user from step 3. Publish [rules.txt](rules.txt) as your
    Firestore rules (paste its full contents into **Build → Firestore
    Database → Rules** and click **Publish**) if you haven't already — it
-   already contains the `contactSubmissions`/`voiceLeads`/`demoRequests`/`voiceRateLimits`
+   already contains the `contactSubmissions`/`voiceLeads`/`demoRequests`/`tutorContacts`/`voiceRateLimits`
    read rules gated on this `dashboardAdmins` check, on top of the existing
    public-write rules for the contact form and voice assistant.
 
@@ -136,6 +137,7 @@ src/
     ContactSubmissions.jsx
     VoiceLeads.jsx
     DemoRequests.jsx
+    TutorContacts.jsx
     VoiceRateLimits.jsx
 ```
 

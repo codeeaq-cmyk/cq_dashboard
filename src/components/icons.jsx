@@ -133,6 +133,16 @@ export function IconPresentation(props) {
   )
 }
 
+export function IconGraduationCap(props) {
+  return (
+    <IconBase {...props}>
+      <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      <path d="M22 10v6" />
+    </IconBase>
+  )
+}
+
 export function IconChevronLeft(props) {
   return (
     <IconBase {...props}>
