@@ -8,6 +8,15 @@ behind a phone number + password login, with search,
 sortable columns, and a detail view for each document. Once signed in, you
 stay signed in across browser restarts — no repeated logins.
 
+The one thing it changes: a Tutor Contacts form's detail view shows the
+student's free time in the Ceeq AI tutor, with a **Give unlimited access**
+button (and a way to take it away). That calls the tutor's `tutorAccess`
+function in its own Firebase project (`codeeaq-ai-tutor`), which checks you
+are a dashboard user by reading that form with your sign-in. To try it
+against the tutor's local emulators, put
+`VITE_TUTOR_ACCESS_URL=http://127.0.0.1:5001/demo-ceeq/asia-south1/tutorAccess`
+in `.env.local`.
+
 Built with React + Vite, deployed to Vercel.
 
 ## 1. Firebase setup

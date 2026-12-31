@@ -2,7 +2,7 @@ import { formatCellValue, humanizeFieldName } from '../utils/format'
 import { getCallHref, getWhatsAppHref, looksLikePhone } from '../utils/phone'
 import { IconMessageCircle, IconPhoneCall } from './icons'
 
-export default function DetailModal({ doc, onClose }) {
+export default function DetailModal({ doc, onClose, extra }) {
   const entries = Object.entries(doc).filter(([key]) => key !== 'id')
 
   return (
@@ -36,6 +36,8 @@ export default function DetailModal({ doc, onClose }) {
             </a>
           </div>
         )}
+
+        {extra}
 
         <dl className="detail-list">
           {entries.map(([key, value]) => (

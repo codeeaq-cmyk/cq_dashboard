@@ -19,7 +19,7 @@ import {
 const PAGE_SIZE_OPTIONS = [10, 20, 50, 100]
 const DEFAULT_PAGE_SIZE = 20
 
-export default function DataTable({ docs }) {
+export default function DataTable({ docs, detailExtra }) {
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState({ field: null, direction: 'desc' })
   const [selected, setSelected] = useState(null)
@@ -222,7 +222,11 @@ export default function DataTable({ docs }) {
       </div>
 
       {selected && (
-        <DetailModal doc={selected} onClose={() => setSelected(null)} />
+        <DetailModal
+          doc={selected}
+          onClose={() => setSelected(null)}
+          extra={detailExtra?.(selected)}
+        />
       )}
     </div>
   )

@@ -1,7 +1,9 @@
 import { useCollection } from '../hooks/useCollection'
 import DataTable from '../components/DataTable'
 
-export default function CollectionPage({ title, collectionName }) {
+// `detailExtra(doc)`, if given, adds something of the page's own to a
+// record's details window (Tutor Contacts' access button, for one).
+export default function CollectionPage({ title, collectionName, detailExtra }) {
   const { docs, loading, error } = useCollection(collectionName)
 
   return (
@@ -29,7 +31,7 @@ export default function CollectionPage({ title, collectionName }) {
         </p>
       )}
 
-      {!loading && !error && <DataTable docs={docs} />}
+      {!loading && !error && <DataTable docs={docs} detailExtra={detailExtra} />}
     </div>
   )
 }

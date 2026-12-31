@@ -624,6 +624,77 @@ code {
   border-color: #25d366;
 }
 
+/* Tutor access (Tutor Contacts): a student's free time, and the button to
+   give them unlimited access. */
+.access-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 14px 0 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+.access-panel h4 {
+  width: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.access-state {
+  flex: 1 1 220px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.access-state.is-unlimited {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.access-error {
+  width: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+button.modal-action-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.modal-action-btn.access-grant {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.modal-action-btn.access-grant:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.modal-action-btn.access-revoke:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+button.modal-action-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
 .data-table tbody tr {
   cursor: pointer;
   transition: background-color 0.1s ease;
